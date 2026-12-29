@@ -2,25 +2,25 @@
     "name": "Connection Profiles",
     "status": "vibely",
     "since": "2026-12-20",
-    "summary": "Connection Profiles have a new panel and a manager. Profiles can be combined: a partial profile changes only a few settings, and a stack puts several of them on top of a full profile.",
+    "summary": "Keep one profile for the connection and stack partial profiles on top. A partial profile can change just the temperature or reply length without duplicating the connection.",
     "audience": [
         { "who": "Several models", "why": "The API panel shows which profile is in use, and switches with one click." },
-        { "who": "Different moods", "why": "Temperature or response length change without a copy of the whole profile." },
+        { "who": "Different writing styles", "why": "Switch between short dialogue and longer scenes on the same model." },
         { "who": "Many similar profiles", "why": "They can share a connection. A new key or server is entered once." },
         { "who": "Scripts and extensions", "why": "New commands create, combine, export and import profiles." }
     ],
     "highlights": [
-        { "name": "New panel", "text": "**API Connections** shows the profile in use, its stack, and what has changed since it was loaded. Changes can be saved or undone there.", "picture": "panel.webp" },
-        { "name": "Stacks", "text": "Partial profiles on top of a profile can be enabled, disabled and moved. Profiles higher in the list take priority.", "picture": "stack.webp" },
-        { "name": "Partial profiles", "text": "They contain only the selected settings, also some that full profiles do not save, such as Temperature.", "picture": "partial.webp" },
-        { "name": "Where a value comes from", "text": "The **Settings** tab lists what a profile changes, and which part of the stack each value is from.", "picture": "settings.webp" },
-        { "name": "Shared connections", "text": "**Organize profiles** finds profiles with the same connection. You select which ones share it, and can undo it.", "picture": "organize.webp" },
-        { "name": "Chosen by a decision model", "text": "An adaptive profile in a stack selects between partial profiles for each reply.", "picture": "adaptive.webp" }
+        { "name": "Active profile", "text": "**API Connections** shows the active stack and unsaved changes. Save or undo them here.", "picture": "panel.webp" },
+        { "name": "Stack order", "text": "Move a partial profile up to give it priority. Turn it off to see the value underneath.", "picture": "stack.webp" },
+        { "name": "Partial profiles", "text": "Choose which settings to save, including values such as Temperature that full profiles omit.", "picture": "partial.webp" },
+        { "name": "Where a value comes from", "text": "**Settings** shows which profile supplies each value in the stack.", "picture": "settings.webp" },
+        { "name": "Shared connections", "text": "**Organize profiles** finds matching connections. Choose which profiles share a connection and change the key once.", "picture": "organize.webp" },
+        { "name": "Adaptive profiles", "text": "A decision model picks a partial profile for each reply.", "picture": "adaptive.webp" }
     ],
     "tags": ["models", "scripts", "mobile"],
     "pictures": [
         { "file": "panel.webp", "caption": "The profile in use in **API Connections**, with two partial profiles on top" },
-        { "file": "stack.webp", "caption": "The stack of a profile in the manager" },
+        { "file": "stack.webp", "caption": "**Short replies** and **Quiet dialogue** override two settings in **Campaign**" },
         { "file": "settings.webp", "caption": "The settings of a profile, and where they come from" },
         { "file": "partial.webp", "caption": "Editing a partial profile" },
         { "file": "adaptive.webp", "caption": "An adaptive profile in a stack" },
@@ -31,8 +31,8 @@
     "steps": [
         { "do": "Open **API Connections** and click one of your old profiles.", "expect": "It loads the same settings as before." },
         { "do": "Change the temperature, click **Save as partial profile**, and enter a name.", "expect": "It appears in the stack, or under **Partial profiles**." },
-        { "do": "Click the name of the partial profile in the card, twice.", "expect": "The temperature changes back, and then again." },
-        { "do": "Open **Manage profiles** and look at **Stack**, **Settings** and **Usage** of two profiles.", "expect": "The values are correct. Nothing is loaded until **Use profile** is clicked." },
+        { "do": "Turn the partial profile off, then on again.", "expect": "Temperature returns to its previous value, then to the saved value." },
+        { "do": "Open **Manage profiles** and look at **Stack**, **Settings** and **Usage** of two profiles.", "expect": "Browsing profiles leaves the active settings alone until **Use profile** is selected." },
         { "do": "Open the menu of the last reply, and choose **Swipe with another profile**.", "expect": "The other profile writes one swipe. The selected profile stays the same." },
         { "do": "Run a script or Quick Reply that uses `/profile`.", "expect": "It works as before." }
     ],

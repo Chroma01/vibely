@@ -2,29 +2,29 @@
     "name": "Tools, MCP servers and skills",
     "status": "vibely",
     "since": "2026-12-19",
-    "summary": "The model can use online services, saved instructions and other tools while it writes a reply. All of them are managed in the new **Tools** menu. Requires a Chat Completion model that supports function calling.",
+    "summary": "A model can look up information, ask a question or follow a saved skill while writing a reply. **Tools** controls what the model can use. Requires a Chat Completion model with function calling.",
     "audience": [
-        { "who": "Stories and roleplay", "why": "The model can ask which way the story should go, and follow saved instructions for recaps or journals." },
-        { "who": "Work and notes", "why": "Services such as Notion, Linear or GitHub can be used in the chat." },
-        { "who": "Extensions with tools", "why": "One menu shows what they add to each request, and turns it on or off." },
+        { "who": "Stories and roleplay", "why": "Pause a scene for a choice or use a skill to write a journal entry." },
+        { "who": "Work and notes", "why": "Connect a service such as GitHub or Notion to look things up in chat." },
+        { "who": "Extensions with tools", "why": "See which tools an extension adds and turn off the ones a chat does not need." },
         { "who": "Extension authors", "why": "Extensions can bring their own skills and MCP connections." }
     ],
     "highlights": [
-        { "name": "MCP servers", "text": "Connect a service by its address. The model can then use its tools, for example to search, read notes or manage tasks.", "picture": "menu.webp" },
-        { "name": "Permission for each tool", "text": "Tools of MCP servers ask before they run. Each one can be set to always allow, ask first or off.", "picture": "ask.webp" },
-        { "name": "Tool calls inside the message", "text": "Each call is one line that opens to show the input and the result. The reply continues below it.", "picture": "line.webp" },
-        { "name": "New text, same results", "text": "A new swipe can keep the tool calls, so no tool runs again.", "picture": "swipe.webp" },
-        { "name": "Questions from the model", "text": "The model can ask during a reply, with options to click or a text field.", "picture": "question.webp" },
-        { "name": "Skills", "text": "Instructions for a certain task. The model loads a skill when it fits. Skills can be written in the menu or added from GitHub.", "picture": "create.webp" },
-        { "name": "Fewer tokens", "text": "**On demand** sends a short hint instead of all tools. Tools profiles save which tools are on.", "picture": "profile.webp" }
+        { "name": "MCP connections", "text": "Add a server by address to see its tools. This example connects to a fictional harbour.", "picture": "menu.webp" },
+        { "name": "Tool permissions", "text": "MCP tools ask before running by default. Allow, block or require confirmation for each tool.", "picture": "ask.webp" },
+        { "name": "Inspect a call", "text": "Open a tool call to see the arguments and the result. The reply continues underneath.", "picture": "line.webp" },
+        { "name": "Swipe without repeating a call", "text": "Keep the results when generating a new swipe to avoid running the same tools twice.", "picture": "swipe.webp" },
+        { "name": "Questions in chat", "text": "Choose an option, type a different answer or skip the question. The model continues in the same message.", "picture": "question.webp" },
+        { "name": "Skills", "text": "Save instructions for a recurring task, such as writing a ship’s log. The model loads them when needed. Skills can also come from GitHub.", "picture": "create.webp" },
+        { "name": "Tools on demand", "text": "**On demand** sends a short hint in place of full tool definitions. Profiles save which tools are available.", "picture": "profile.webp" }
     ],
     "tags": ["tools", "mcp", "skills", "chat", "network", "mobile"],
     "pictures": [
-        { "file": "menu.webp", "caption": "The **Tools** menu with a connected MCP server" },
+        { "file": "menu.webp", "caption": "The **Night crossing** profile with an MCP connection and six skills" },
         { "file": "ask.webp", "caption": "The question before a tool runs" },
-        { "file": "line.webp", "caption": "An opened tool line with the result" },
+        { "file": "line.webp", "caption": "The tide table result expanded inside Seraphina’s reply" },
         { "file": "swipe.webp", "caption": "The message buttons of a reply with a tool call" },
-        { "file": "question.webp", "caption": "A question from the model, with options to choose from" },
+        { "file": "question.webp", "caption": "A choice between the causeway and the ferry, with space for a custom answer" },
         { "file": "profile.webp", "caption": "A tools profile with unsaved changes" },
         { "file": "create.webp", "caption": "Creating a skill" },
         { "file": "skill.webp", "caption": "A reply that used the skill" },
@@ -33,19 +33,19 @@
         { "file": "phone-question.webp", "caption": "A question from the model on a phone" }
     ],
     "steps": [
-        { "do": "Open **Tools**, select **Enable function calling**, and add the connection `https://mcp.deepwiki.com/mcp`.", "expect": "3 tools appear. This server needs no account." },
+        { "do": "Open **Tools**, select **Enable function calling**, and add the connection `https://mcp.deepwiki.com/mcp`.", "expect": "DeepWiki lists its tools without requiring an account." },
         { "do": "Send `Use DeepWiki to find out what World Info in SillyTavern/SillyTavern is good for.`", "expect": "The tool asks first. After **Run once**, the reply continues in the same message." },
         { "do": "Choose **Generate a new swipe and keep the tool calls** in the message buttons.", "expect": "The text is new, and no tool runs." },
         { "do": "Set **Ask the user** to **Always on** and send `Help me pick a name for my ship. Ask me with three names I can click on.`", "expect": "The question appears inside the reply." },
-        { "do": "Choose **Add skill → Create new**, and ask for something that fits the skill.", "expect": "The reply has a **Use a skill** line." },
-        { "do": "Reload the page, then open the chat on a phone.", "expect": "Everything is still there and fits the screen." }
+        { "do": "Under **Add skill → Create new**, save instructions for a ship’s log. Ask for a log entry.", "expect": "The reply has a **Use a skill** line." },
+        { "do": "Reload the page, then open the chat on a phone.", "expect": "The saved reply still shows the question, answer and tool results without horizontal scrolling." }
     ],
     "questions": [
         "Which model and API did you use, and did the model call the tools correctly? Claude and Gemini are the least tested.",
-        "Which MCP servers did you connect? Signing in with Google and similar services needs testers.",
+        "Which MCP server and sign-in method worked or failed?",
         "Does one of your MCP servers return files or links to files? Could the model read them?",
         "Do extensions that bring their own tools still work?",
-        "Did something break with stopping, editing, branching or group chats after a tool call?",
+        "After a tool ran, did stopping, editing or branching the chat repeat a call or lose a result?",
         "Does anything look broken with your theme or on your phone? Name the device and the browser. Safari is not tested yet."
     ],
     "docs": [

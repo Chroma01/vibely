@@ -2,48 +2,48 @@
     "name": "Extension library",
     "status": "vibely",
     "since": "2026-12-19",
-    "summary": "Find, install, update and manage extensions in one window. It replaces the **Manage extensions** window and the extension list in **Download Extensions & Assets**.",
+    "summary": "Browse, install and update extensions in one window. **Manage extensions** opens the installed list. Characters, sounds and backgrounds stay in **Download Assets**.",
     "audience": [
-        { "who": "New to extensions", "why": "Pictures, tags and stars show what exists and what is popular." },
-        { "who": "Before installing", "why": "Each page says if an extension contacts servers, costs money or changes chats." },
-        { "who": "Many extensions", "why": "Updates can be installed together. Everything is in the same window." },
+        { "who": "New to extensions", "why": "Browse by purpose or search for a feature by name." },
+        { "who": "Before installing", "why": "Check whether an extension contacts a server, costs money or changes chats." },
+        { "who": "Many extensions", "why": "See pending updates together and choose which ones to install." },
         { "who": "Extension authors", "why": "An extension can describe itself with pictures, instructions and commands." }
     ],
     "highlights": [
-        { "name": "Gallery and list", "text": "More than 80 extensions, with search, tags and sorting.", "picture": "gallery.webp" },
-        { "name": "A page for each extension", "text": "It says what the extension does and how to use it. **Access and requirements** shows what it sends, costs and changes.", "picture": "page.webp" },
-        { "name": "Updates", "text": "**Installed** lists extensions with an update first. Updates can be installed one by one or together.", "picture": "updates.webp" },
-        { "name": "Replaces Manage extensions", "text": "Extensions can be turned on and off in the list. Their page has the branch, the data and who can use them.", "picture": "updates-phone.webp" },
-        { "name": "Built-in extensions", "text": "They have pages too, and are listed without a download.", "picture": "built-in.webp" },
-        { "name": "Other lists", "text": "The official list can be replaced with a custom one.", "picture": "source.webp" },
+        { "name": "Gallery and list", "text": "Search by name or open **Filters** to narrow the results by purpose and features.", "picture": "gallery.webp" },
+        { "name": "Before installing", "text": "Each page explains how to use the extension. **Access and requirements** lists data it sends, costs and changes to chats.", "picture": "page.webp" },
+        { "name": "Updates", "text": "**Installed** puts available updates first. Install them individually or together.", "picture": "updates.webp" },
+        { "name": "Manage extensions", "text": "Turn extensions on or off in the list. Open an extension to check its branch and who can use it.", "picture": "updates-phone.webp" },
+        { "name": "Built-in extensions", "text": "Built-in extensions appear immediately, even without downloading a list.", "picture": "built-in.webp" },
+        { "name": "Choose a source", "text": "Open **Get more extensions** to check the address or choose a custom list before downloading.", "picture": "source.webp" },
         { "name": "Assets stay separate", "text": "Characters, sounds and backgrounds are still in **Download Assets**.", "picture": "assets.webp" }
     ],
     "tags": ["extensions", "assets", "network", "mobile"],
     "pictures": [
         { "file": "built-in.webp", "caption": "The built-in extensions, before a list is downloaded" },
         { "file": "gallery.webp", "caption": "The gallery after **Download list**" },
-        { "file": "list.webp", "caption": "The list view, with a tag selected" },
+        { "file": "list.webp", "caption": "List view with **Filters** open and a tag selected" },
         { "file": "page.webp", "caption": "The page of an extension, with its answers under **Access and requirements**" },
         { "file": "updates.webp", "caption": "**Installed** with two updates, and the page of an installed extension" },
         { "file": "updates-phone.webp", "caption": "**Installed** on a phone" },
-        { "file": "source.webp", "caption": "Changing where the list comes from" },
+        { "file": "source.webp", "caption": "**Get more extensions** with the list address and download controls" },
         { "file": "assets.webp", "caption": "**Download Assets** with the link to the library" },
-        { "file": "phone.webp", "caption": "The library on a phone" }
+        { "file": "phone.webp", "caption": "Browsing built-in extensions on a phone" }
     ],
     "steps": [
-        { "do": "Open **Extensions → Browse extensions** and choose **Download list**.", "expect": "More than 80 extensions appear." },
-        { "do": "Look for something useful, and open two or three pages.", "expect": "The results match. The texts, tags and answers are correct." },
+        { "do": "Open **Extensions → Browse extensions**. Expand **Get more extensions** and choose **Download list**.", "expect": "The selected list adds extensions to the built-in collection." },
+        { "do": "Choose a tag under **Filters** and switch to list view.", "expect": "The same filter applies in both views." },
         { "do": "Install an extension, disable it, enable it, and delete it.", "expect": "Each change is visible under **Installed**." },
         { "do": "Open **Manage extensions**. Press **Disable all**, then **Restore**, then **Reload**.", "expect": "The library opens at **Installed**. Extensions that were off before stay off." },
         { "do": "Install an update, and press **Reload**.", "expect": "The extension works, and the update is gone from the list." },
         { "do": "Open **Download Assets**, then download a sound and delete it.", "expect": "Assets work as before." },
-        { "do": "Open the library on a phone.", "expect": "Everything fits the screen." }
+        { "do": "On a phone, open an extension from the filtered list and go back.", "expect": "The same results are still visible." }
     ],
     "questions": [
         "What could **Manage extensions** do that is missing now?",
         "Which text, tag or answer is wrong? Name the extension.",
         "What did you look for and not find?",
-        "Which extension did you find that you did not know before, and how?",
+        "Which search or filter helped uncover a new extension?",
         "Does anything look broken with your theme or on your phone? Name the device and the browser."
     ],
     "docs": [

@@ -2,20 +2,21 @@
     "name": "Decision Models",
     "status": "vibely",
     "since": "2026-12-20",
-    "summary": "A small, fast model answers questions about the chat. The answers select expressions, the next speaker, World Info entries, Quick Replies, or the connection that writes the reply. It can run on the SillyTavern server. Online services receive recent messages and can cost money.",
+    "summary": "A second model can choose who speaks next, select an expression or decide when a World Info entry applies. It runs locally or through an online service. Online services receive recent messages and may charge per request.",
     "audience": [
         { "who": "Group chats", "why": "The character who was addressed replies." },
-        { "who": "Big lorebooks", "why": "Entries activate by meaning, also when no keyword was written." },
-        { "who": "Several models", "why": "An expensive model writes the important scenes, and a cheap one the rest." },
+        { "who": "Big lorebooks", "why": "A scene can trigger a World Info entry without an exact keyword match." },
+        { "who": "Several models", "why": "Reserve a more expensive model for scenes that meet a condition." },
         { "who": "Scripts and extensions", "why": "One command answers yes or no, picks an option or gives a score." }
     ],
     "highlights": [
         { "name": "Local model", "text": "Runs on the SillyTavern server without a key. Requires 2 GB of memory, and uses the graphics card if possible.", "picture": "panel.webp" },
-        { "name": "World Info by meaning", "text": "The new strategy ⚖️ activates an entry when its condition is met. Without a condition, its keywords or its content are judged.", "picture": "world-info.webp" },
+        { "name": "World Info conditions", "text": "The ⚖️ strategy checks a condition against the chat. Without a condition, it uses the entry’s keywords or content.", "picture": "world-info.webp" },
         { "name": "Group chats", "text": "The new reply strategy **Decision Model** chooses who speaks next.", "picture": "group.webp" },
-        { "name": "The right writer for each reply", "text": "An adaptive profile chooses between Connection Profiles for each reply.", "picture": "adaptive.webp" },
-        { "name": "Expressions", "text": "**Decision Model** is a new Classifier API. It can choose from custom expressions too.", "picture": "expressions.webp" },
-        { "name": "Commands", "text": "`/decide` answers questions in scripts. Quick Replies can have a condition for automatic execution.", "picture": "quick-reply.webp" }
+        { "name": "Switch writers", "text": "An adaptive profile selects a connection for each reply based on the scene.", "picture": "adaptive.webp" },
+        { "name": "Character expressions", "text": "The **Decision Model** classifier can choose from custom expressions.", "picture": "expressions.webp" },
+        { "name": "Commands", "text": "`/decide` answers questions in scripts. Quick Replies can have a condition for automatic execution.", "picture": "quick-reply.webp" },
+        { "name": "Online models", "text": "Choose a service and model. Leave **Server Limits** blank to use the defaults.", "picture": "editor.webp" }
     ],
     "tags": ["models", "world-info", "groups", "scripts", "network"],
     "pictures": [
@@ -25,7 +26,8 @@
         { "file": "adaptive.webp", "caption": "An adaptive profile that chooses between two connections" },
         { "file": "expressions.webp", "caption": "Character Expressions with a decision model" },
         { "file": "quick-reply.webp", "caption": "A Quick Reply that runs only if the answer is yes" },
-        { "file": "phone.webp", "caption": "**Decision Models** on a phone" }
+        { "file": "phone.webp", "caption": "The decision model editor on a phone" },
+        { "file": "editor.webp", "caption": "Adding an online decision model and choosing its service" }
     ],
     "steps": [
         { "do": "Open **Extensions → Decision Models**, add a decision model with the service **Local**, and choose **Download**.", "expect": "840 MB are downloaded. **Test** shows an answer." },
@@ -38,7 +40,7 @@
     "questions": [
         "Does the local model work on your computer? Name the system and the graphics card. Only Windows with an NVIDIA card is tested.",
         "How long does an answer take, and how much memory is used?",
-        "Which answers are wrong? Examples help, also with online services.",
+        "Which decision was wrong? Include the condition and the answer the model gave.",
         "Do World Info entries activate too often or too rarely?",
         "Does the adaptive profile choose the right writer? It works with Chat Completion only."
     ],
